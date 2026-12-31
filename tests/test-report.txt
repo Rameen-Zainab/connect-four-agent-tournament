@@ -1,0 +1,36 @@
+test_agents_take_immediate_win (test_agents.TestAgentDecisions.test_agents_take_immediate_win) ... ok
+test_decision_reports_nodes_and_time (test_agents.TestAgentDecisions.test_decision_reports_nodes_and_time) ... ok
+test_random_agent_is_seeded_and_legal (test_agents.TestAgentDecisions.test_random_agent_is_seeded_and_legal) ... ok
+test_search_agents_block_opponent_win (test_agents.TestAgentDecisions.test_search_agents_block_opponent_win) ... ok
+test_same_score_fewer_or_equal_nodes (test_agents.TestAlphaBetaEquivalence.test_same_score_fewer_or_equal_nodes) ... ok
+test_expectiminimax_plays_legal_move (test_agents.TestExpectiminimax.test_expectiminimax_plays_legal_move) ... ok
+test_slip_distribution_sums_to_one (test_agents.TestExpectiminimax.test_slip_distribution_sums_to_one) ... ok
+test_slip_renormalises_at_edge (test_agents.TestExpectiminimax.test_slip_renormalises_at_edge) ... ok
+test_slip_renormalises_when_neighbour_full (test_agents.TestExpectiminimax.test_slip_renormalises_when_neighbour_full) ... ok
+test_make_agent_names_and_aliases (test_agents.TestFactory.test_make_agent_names_and_aliases) ... ok
+test_empty_board_scores_zero (test_agents.TestHeuristic.test_empty_board_scores_zero) ... ok
+test_three_in_a_row_beats_two (test_agents.TestHeuristic.test_three_in_a_row_beats_two) ... ok
+test_won_board_is_maximum (test_agents.TestHeuristic.test_won_board_is_maximum) ... ok
+test_copy_is_independent (test_board.TestBoard.test_copy_is_independent) ... ok
+test_diagonal_down_win (test_board.TestBoard.test_diagonal_down_win) ... ok
+test_diagonal_up_win (test_board.TestBoard.test_diagonal_up_win) ... ok
+test_disc_falls_to_bottom (test_board.TestBoard.test_disc_falls_to_bottom) ... ok
+test_draw_detection (test_board.TestBoard.test_draw_detection) ... ok
+test_full_column_rejected (test_board.TestBoard.test_full_column_rejected) ... ok
+test_horizontal_win (test_board.TestBoard.test_horizontal_win) ... ok
+test_no_winner_on_empty_board (test_board.TestBoard.test_no_winner_on_empty_board) ... ok
+test_out_of_range_rejected (test_board.TestBoard.test_out_of_range_rejected) ... ok
+test_undo_restores_board (test_board.TestBoard.test_undo_restores_board) ... ok
+test_vertical_win (test_board.TestBoard.test_vertical_win) ... ok
+test_agents_command (test_tournament_and_cli.TestCli.test_agents_command) ... ok
+test_tournament_command_smoke (test_tournament_and_cli.TestCli.test_tournament_command_smoke) ... ok
+test_opening_moves_vary_games_but_stay_reproducible (test_tournament_and_cli.TestOpeningVariation.test_opening_moves_vary_games_but_stay_reproducible) ... ok
+test_game_terminates_with_valid_winner (test_tournament_and_cli.TestTournament.test_game_terminates_with_valid_winner) ... ok
+test_matchup_counts_add_up (test_tournament_and_cli.TestTournament.test_matchup_counts_add_up) ... ok
+test_seeded_tournament_is_reproducible (test_tournament_and_cli.TestTournament.test_seeded_tournament_is_reproducible) ... ok
+test_stochastic_matchup_runs (test_tournament_and_cli.TestTournament.test_stochastic_matchup_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 1.127s
+
+OK
