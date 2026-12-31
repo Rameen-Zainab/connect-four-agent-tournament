@@ -1,0 +1,15 @@
+Sample output (exact numbers for seeded runs are in results/evaluation.csv;
+timing values vary by machine)
+
+$ python run_cli.py agents
+Available agents:
+  random
+  greedy
+  minimax
+  alphabeta
+  expectiminimax
+
+$ python run_cli.py tournament --a greedy --b random --games 10 --seed 42
+Greedy vs Random (deterministic, 10 games): 10W-0D-0L (win rate 100% vs 0%), avg 12.3 moves/game
+  Greedy: avg 7 nodes/decision, 0.3 ms/decision
+  Random: avg 1 nodes/decision, 0.0 ms/decision
