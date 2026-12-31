@@ -464,16 +464,23 @@ function render(ghostCol = -1){
     }
     g.appendChild(cell);
   }
-  // invisible column click / hover targets over the board
-  document.querySelectorAll(".col-hit").forEach(el => el.remove());
+}
+let hoverCol = -1;
+function buildColumnTargets(){
+  // Invisible column click / hover targets, built once so re-rendering
+  // the discs never replaces the element under the cursor mid-click.
   const board = $("board");
   for (let c = 0; c < COLS; c++){
     const hit = document.createElement("div");
     hit.className = "col-hit";
     hit.style.left = `calc(16px + (100% - 32px) * ${c} / 7)`;
     hit.style.width = "calc((100% - 32px) / 7)";
-    hit.addEventListener("mouseenter", () => render(c));
-    hit.addEventListener("mouseleave", () => render());
+    hit.addEventListener("mouseenter", () => {
+      if (hoverCol !== c){ hoverCol = c; render(c); }
+    });
+    hit.addEventListener("mouseleave", () => {
+      if (hoverCol === c){ hoverCol = -1; render(); }
+    });
     hit.addEventListener("click", () => humanMove(c));
     board.appendChild(hit);
   }
@@ -615,6 +622,7 @@ async function runTournament(){
     btn.disabled = false;
   }
 }
+buildColumnTargets();
 newGame();
 </script>
 </body>
