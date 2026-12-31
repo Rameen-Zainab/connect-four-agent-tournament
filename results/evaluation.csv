@@ -1,0 +1,22 @@
+section,label,games,a_wins,draws,b_wins,a_win_rate,b_win_rate,avg_moves,avg_nodes_a,avg_nodes_b,avg_time_ms_a,avg_time_ms_b,stochastic,seed
+matchup,Greedy vs Random (baseline check),50,49,0,1,0.980,0.020,10.96,7.0,1.0,0.26,0.00,False,42
+matchup,Minimax d4 vs Random,20,20,0,0,1.000,0.000,13.20,2503.7,1.0,96.32,0.01,False,42
+matchup,Alpha-Beta d4 vs Random,20,20,0,0,1.000,0.000,13.20,390.0,1.0,13.87,0.00,False,42
+matchup,Minimax d4 vs Greedy,20,15,0,5,0.750,0.250,22.15,1711.0,5.9,72.47,0.30,False,42
+matchup,Alpha-Beta d5 vs Greedy,20,15,0,5,0.750,0.250,17.85,1281.5,6.6,51.15,0.31,False,42
+matchup,Alpha-Beta d5 vs Minimax d4,20,11,1,8,0.550,0.400,23.65,1083.1,1703.1,44.26,72.43,False,42
+matchup,Expectiminimax d3 vs Greedy (stochastic),20,10,0,10,0.500,0.500,15.60,6281.6,6.8,267.46,0.30,True,42
+matchup,Greedy vs Greedy (stochastic control),30,10,0,20,0.333,0.667,15.50,6.8,6.8,0.29,0.29,True,42
+matchup,Alpha-Beta d4 vs Greedy (stochastic),20,15,0,5,0.750,0.250,16.95,402.5,6.8,15.25,0.30,True,42
+
+section,agent,depth,avg_nodes,avg_time_ms,positions
+benchmark,Minimax,2,37.3,1.23,3
+benchmark,Alpha-Beta,2,32.7,1.08,3
+benchmark,Minimax,3,235.7,7.98,3
+benchmark,Alpha-Beta,3,137.7,4.51,3
+benchmark,Minimax,4,1528.0,56.27,3
+benchmark,Alpha-Beta,4,857.7,30.13,3
+benchmark,Minimax,5,10075.7,367.67,3
+benchmark,Alpha-Beta,5,3262.3,108.20,3
+benchmark,Minimax,6,65793.0,2590.75,3
+benchmark,Alpha-Beta,6,17673.7,656.38,3
