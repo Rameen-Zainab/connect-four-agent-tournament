@@ -1,0 +1,8 @@
+# The core game, agents, CLI and tests use ONLY the Python 3.10+ standard
+# library and run with zero installs.
+# The packages below are OPTIONAL and only used for:
+#   matplotlib -> evaluation charts in results/ (evaluation/run_evaluation.py)
+#   pytest     -> alternative test runner; the suite also runs under the
+#                 standard-library unittest runner with no installs.
+matplotlib>=3.6
+pytest>=7.0
