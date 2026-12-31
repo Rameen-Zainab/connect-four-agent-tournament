@@ -174,8 +174,8 @@ PAGE = r"""<!DOCTYPE html>
     border:2px solid rgba(0,0,0,.14); }
   .disc.red{ background:radial-gradient(circle at 32% 28%, #ffb3c1, var(--red) 58%, #c9184a); }
   .disc.yellow{ background:radial-gradient(circle at 32% 28%, #ffedb3, var(--yellow) 58%, #e0a100); }
-  .disc.drop{ animation:drop .42s cubic-bezier(.28,.84,.42,1.12); }
-  @keyframes drop{ from{ transform:translateY(-560%);} 72%{ transform:translateY(3%);} to{ transform:translateY(0);} }
+  .disc.drop{ animation:drop .38s ease-in; }
+  @keyframes drop{ from{ transform:translateY(-560%);} to{ transform:translateY(0);} }
   .cell.ghost .disc{ opacity:.42; }
   .cell.last .disc{ outline:3px dashed rgba(255,255,255,.9); outline-offset:2px; }
   .cell.win .disc{ outline:4px solid #fff; outline-offset:2px;
@@ -440,7 +440,7 @@ function setStatus(text, win=false){
   el.textContent = text;
   el.classList.toggle("win", win);
 }
-function render(ghostCol = -1){
+function render(ghostCol = -1, animateLast = false){
   const g = $("grid");
   g.innerHTML = "";
   const ghostRow = ghostCol >= 0 ? landingRow(ghostCol) : -1;
@@ -451,7 +451,7 @@ function render(ghostCol = -1){
     if (value !== 0){
       const disc = document.createElement("div");
       disc.className = "disc " + (value === 1 ? "red" : "yellow");
-      if (lastMove && lastMove[0] === r && lastMove[1] === c) disc.classList.add("drop");
+      if (animateLast && lastMove && lastMove[0] === r && lastMove[1] === c) disc.classList.add("drop");
       cell.appendChild(disc);
       if (lastMove && lastMove[0] === r && lastMove[1] === c) cell.classList.add("last");
       if (winCells.some(([wr, wc]) => wr === r && wc === c)) cell.classList.add("win");
@@ -466,6 +466,7 @@ function render(ghostCol = -1){
   }
 }
 let hoverCol = -1;
+let animateDrop = false;  // true only for the render right after a move
 function buildColumnTargets(){
   // Invisible column click / hover targets, built once so re-rendering
   // the discs never replaces the element under the cursor mid-click.
@@ -512,7 +513,7 @@ function afterMove(player){
   if (win){
     gameOver = true; winCells = win;
     if (player === 1) wins.red++; else wins.yellow++;
-    updateScoreboard(); render(); updateTurnCards();
+    updateScoreboard(); render(-1, true); updateTurnCards();
     setStatus(`🏆 ${player === 1 ? "Red" : "Yellow"} (${choiceLabel(player)}) wins! Press New Game to play again.`, true);
     confetti();
     setTimeout(() => showModal(player), 650);
@@ -520,13 +521,13 @@ function afterMove(player){
   }
   if (grid.every(row => row.every(v => v !== 0))){
     gameOver = true; wins.draws++;
-    updateScoreboard(); render(); updateTurnCards();
+    updateScoreboard(); render(-1, true); updateTurnCards();
     setStatus("Draw — board full. Press New Game.");
     setTimeout(() => showModal(0), 650);
     return;
   }
   toMove = player === 1 ? 2 : 1;
-  render(); updateTurnCards();
+  render(-1, true); updateTurnCards();
   if (choiceFor(toMove) === "human")
     setStatus(`Your turn, ${toMove === 1 ? "Red" : "Yellow"} — click a column to drop your disc.`);
   else setTimeout(agentMove, 380);
@@ -537,7 +538,6 @@ function play(col){
   history.push(col);
   grid[row][col] = toMove;
   lastMove = [row, col];
-  render();
   afterMove(toMove);
 }
 function humanMove(col){
