@@ -231,6 +231,46 @@ PAGE = r"""<!DOCTYPE html>
   .bar .a{ background:linear-gradient(90deg,var(--accent),#4cc9f0); transition:width .8s ease; }
   .bar .d{ background:#5b6699; }
   .bar .b{ background:linear-gradient(90deg,#ff8fa3,var(--red)); transition:width .8s ease; }
+  .versus{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .turn-card{ flex:1; display:flex; align-items:center; gap:10px; padding:11px 14px;
+    border-radius:15px; background:rgba(10,15,40,.62); border:1px solid var(--edge);
+    opacity:.55; transition:all .3s; }
+  .turn-card.active{ opacity:1; border-color:var(--accent);
+    box-shadow:0 0 0 1px var(--accent), 0 10px 26px rgba(46,230,168,.22); }
+  .turn-card .who{ font-weight:800; font-size:15px; line-height:1.15; }
+  .turn-card .agent-name{ color:var(--muted); font-size:12.5px; }
+  .turn-card .turn-tag{ margin-left:auto; font-size:10.5px; font-weight:800;
+    letter-spacing:1.6px; color:var(--accent); visibility:hidden; }
+  .turn-card.active .turn-tag{ visibility:visible; }
+  .vs{ font-weight:800; color:var(--muted); letter-spacing:1px; }
+  .scoreboard{ display:flex; gap:10px; margin-top:14px; }
+  .score{ flex:1; text-align:center; padding:10px 6px; border-radius:14px;
+    background:rgba(10,15,40,.62); border:1px solid var(--edge); }
+  .score small{ display:block; color:var(--muted); font-size:10.5px;
+    letter-spacing:1.6px; text-transform:uppercase; }
+  .score b{ font-size:21px; font-variant-numeric:tabular-nums; }
+  .score.red b{ color:var(--red); } .score.yellow b{ color:var(--yellow); }
+  .overlay{ position:fixed; inset:0; z-index:60; display:none;
+    align-items:center; justify-content:center; padding:20px;
+    background:rgba(5,8,26,.66); backdrop-filter:blur(7px); }
+  .overlay.show{ display:flex; }
+  .modal{ width:min(420px,100%); text-align:center; border-radius:26px; padding:34px 30px 28px;
+    background:linear-gradient(165deg, rgba(32,42,96,.96), rgba(16,22,56,.97));
+    border:1px solid var(--edge); box-shadow:0 34px 80px rgba(0,0,0,.6);
+    animation:pop .38s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes pop{ from{ transform:scale(.78) translateY(26px); opacity:0; }
+                  to{ transform:scale(1) translateY(0); opacity:1; } }
+  .trophy{ font-size:64px; line-height:1; animation:bounce 1s ease-in-out infinite alternate; }
+  @keyframes bounce{ from{ transform:translateY(0) rotate(-4deg); }
+                     to{ transform:translateY(-9px) rotate(4deg); } }
+  .modal h2{ font-size:29px; margin:14px 0 5px; }
+  .modal p{ color:var(--muted); font-size:14.5px; line-height:1.5; }
+  .modal .winner-disc{ width:58px; height:58px; border-radius:50%; margin:16px auto 2px;
+    box-shadow:inset -5px -8px 14px rgba(0,0,0,.3), inset 5px 8px 14px rgba(255,255,255,.4),
+               0 12px 28px rgba(0,0,0,.45); }
+  .modal .winner-disc.red{ background:radial-gradient(circle at 32% 28%, #ffb3c1, var(--red) 58%, #c9184a); }
+  .modal .winner-disc.yellow{ background:radial-gradient(circle at 32% 28%, #ffedb3, var(--yellow) 58%, #e0a100); }
+  .modal .btns{ margin-top:22px; }
   footer{ text-align:center; color:var(--muted); font-size:12.5px; margin-top:22px; }
   .confetti{ position:fixed; top:-14px; width:10px; height:15px; z-index:50;
     border-radius:3px; pointer-events:none; animation:fall linear forwards; }
@@ -250,10 +290,28 @@ PAGE = r"""<!DOCTYPE html>
 
   <div class="layout">
     <section class="card board-card">
+      <div class="versus">
+        <div class="turn-card" id="turnRed">
+          <span class="dot red"></span>
+          <div><div class="who">Red</div><div class="agent-name" id="redAgentName">Human</div></div>
+          <span class="turn-tag">● TURN</span>
+        </div>
+        <div class="vs">VS</div>
+        <div class="turn-card" id="turnYellow">
+          <span class="dot yellow"></span>
+          <div><div class="who">Yellow</div><div class="agent-name" id="yellowAgentName">Alpha-Beta</div></div>
+          <span class="turn-tag">● TURN</span>
+        </div>
+      </div>
       <div class="board" id="board">
         <div class="grid" id="grid"></div>
       </div>
       <div class="status" id="status">Red to move — click a column to drop your disc.</div>
+      <div class="scoreboard">
+        <div class="score red"><small>Red wins</small><b id="scoreRed">0</b></div>
+        <div class="score"><small>Draws</small><b id="scoreDraw">0</b></div>
+        <div class="score yellow"><small>Yellow wins</small><b id="scoreYellow">0</b></div>
+      </div>
     </section>
 
     <aside class="side">
@@ -300,6 +358,19 @@ PAGE = r"""<!DOCTYPE html>
     </aside>
   </div>
 
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="trophy" id="modalEmoji">🏆</div>
+      <div class="winner-disc red" id="modalDisc"></div>
+      <h2 id="modalTitle">Red wins!</h2>
+      <p id="modalText">Human connected four in a row.</p>
+      <div class="btns">
+        <button class="primary" id="playAgain">⟳&nbsp; Play Again</button>
+        <button class="ghost-btn" id="closeModal">View Board</button>
+      </div>
+    </div>
+  </div>
+
   <footer>Introduction to Artificial Intelligence · University of Management and Technology ·
     Section A8 · Rameen Zainab · Mubashra Imaan · Fatima Rehan · Abdul Rauf</footer>
 </div>
@@ -309,6 +380,7 @@ const ROWS = 6, COLS = 7;
 const AGENTS = [["human","Human"],["random","Random"],["greedy","Greedy"],
   ["minimax","Minimax"],["alphabeta","Alpha-Beta"],["expectiminimax","Expectiminimax"]];
 let grid, toMove, gameOver, busy, history, lastMove, winCells;
+let wins = {red:0, yellow:0, draws:0};
 
 const $ = id => document.getElementById(id);
 for (const sel of [$("redChoice"), $("yellowChoice")]) {
@@ -322,6 +394,35 @@ $("redChoice").value = "human";
 $("yellowChoice").value = "alphabeta";
 $("depth").addEventListener("input", e => $("depthVal").textContent = e.target.value);
 $("newGame").addEventListener("click", newGame);
+$("playAgain").addEventListener("click", () => { hideModal(); newGame(); });
+$("closeModal").addEventListener("click", hideModal);
+$("overlay").addEventListener("click", e => { if (e.target.id === "overlay") hideModal(); });
+function hideModal(){ $("overlay").classList.remove("show"); }
+function showModal(player){
+  const isDraw = player === 0;
+  $("modalEmoji").textContent = isDraw ? "🤝" : "🏆";
+  $("modalDisc").style.display = isDraw ? "none" : "block";
+  if (!isDraw) $("modalDisc").className =
+    "winner-disc " + (player === 1 ? "red" : "yellow");
+  $("modalTitle").textContent = isDraw ? "It's a draw!"
+    : `${player === 1 ? "Red" : "Yellow"} wins! 🎉`;
+  $("modalText").textContent = isDraw
+    ? "The board is full and nobody connected four."
+    : `${choiceLabel(player)} connected four discs in a row. ` +
+      `Score: Red ${wins.red} — ${wins.draws} draws — Yellow ${wins.yellow}.`;
+  $("overlay").classList.add("show");
+}
+function updateTurnCards(){
+  $("redAgentName").textContent = choiceLabel(1);
+  $("yellowAgentName").textContent = choiceLabel(2);
+  $("turnRed").classList.toggle("active", !gameOver && toMove === 1);
+  $("turnYellow").classList.toggle("active", !gameOver && toMove === 2);
+}
+function updateScoreboard(){
+  $("scoreRed").textContent = wins.red;
+  $("scoreDraw").textContent = wins.draws;
+  $("scoreYellow").textContent = wins.yellow;
+}
 $("undo").addEventListener("click", undo);
 $("runTour").addEventListener("click", runTournament);
 
@@ -402,20 +503,25 @@ function confetti(){
 function afterMove(player){
   const win = findWin(player);
   if (win){
-    gameOver = true; winCells = win; render();
+    gameOver = true; winCells = win;
+    if (player === 1) wins.red++; else wins.yellow++;
+    updateScoreboard(); render(); updateTurnCards();
     setStatus(`🏆 ${player === 1 ? "Red" : "Yellow"} (${choiceLabel(player)}) wins! Press New Game to play again.`, true);
     confetti();
+    setTimeout(() => showModal(player), 650);
     return;
   }
   if (grid.every(row => row.every(v => v !== 0))){
-    gameOver = true; render();
+    gameOver = true; wins.draws++;
+    updateScoreboard(); render(); updateTurnCards();
     setStatus("Draw — board full. Press New Game.");
+    setTimeout(() => showModal(0), 650);
     return;
   }
   toMove = player === 1 ? 2 : 1;
-  render();
+  render(); updateTurnCards();
   if (choiceFor(toMove) === "human")
-    setStatus(`${toMove === 1 ? "Red" : "Yellow"} to move — click a column.`);
+    setStatus(`Your turn, ${toMove === 1 ? "Red" : "Yellow"} — click a column to drop your disc.`);
   else setTimeout(agentMove, 380);
 }
 function play(col){
@@ -435,8 +541,8 @@ async function agentMove(){
   if (gameOver || busy) return;
   const agent = choiceFor(toMove);
   if (agent === "human") return;
-  busy = true;
-  setStatus(`${choiceLabel(toMove)} is thinking…`);
+  busy = true; updateTurnCards();
+  setStatus(`🤔 ${choiceLabel(toMove)} (${toMove === 1 ? "Red" : "Yellow"}) is thinking…`);
   try{
     const res = await fetch("/api/move", {method:"POST",
       headers:{"Content-Type":"application/json"},
@@ -462,8 +568,10 @@ function newGame(){
   history = []; lastMove = null; winCells = [];
   for (const id of ["stAgent","stMove","stScore","stNodes","stTime"])
     $(id).textContent = "—";
-  render();
-  setStatus("Red to move — click a column to drop your disc.");
+  render(); updateTurnCards();
+  setStatus(choiceFor(1) === "human"
+    ? "Your turn, Red — click a column to drop your disc."
+    : `${choiceLabel(1)} (Red) starts the game…`);
   if (choiceFor(1) !== "human") setTimeout(agentMove, 450);
 }
 function undo(){
@@ -479,7 +587,7 @@ function undo(){
   gameOver = false; winCells = []; lastMove = null;
   const played = grid.flat().filter(v => v !== 0).length;
   toMove = played % 2 === 0 ? 1 : 2;
-  render();
+  render(); updateTurnCards();
   setStatus(`Undone. ${toMove === 1 ? "Red" : "Yellow"} to move.`);
   if (choiceFor(toMove) !== "human") setTimeout(agentMove, 380);
 }
