@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from .agents import Agent, slip_distribution
 from .board import PLAYER_ONE, PLAYER_TWO, Board, opponent
 
+
 @dataclass
 class GameResult:
     winner: int  # 0 draw, else the player number (1 or 2) who won
